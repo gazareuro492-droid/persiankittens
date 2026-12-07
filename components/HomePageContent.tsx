@@ -21,7 +21,7 @@ export default function HomePageContent() {
             {t("title")}
           </h1>
 
-          <p className="mt-6 max-w-lg text-base leading-8 text-[#6C716B] md:text-lg">
+          <p className="mt-6 max-w-lg text-base leading-8 text-[#6C716B]">
             {t("description")}
           </p>
 
@@ -42,8 +42,12 @@ export default function HomePageContent() {
           </div>
 
           <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-[#74796F]">
-            <span>♡ {locale === "fr" ? "Bien-être animal" : "Animal wellbeing"}</span>
-            <span>♡ {locale === "fr" ? "Soins attentionnés" : "Thoughtful care"}</span>
+            <span>
+              ♡ {locale === "fr" ? "Bien-être animal" : "Animal wellbeing"}
+            </span>
+            <span>
+              ♡ {locale === "fr" ? "Soins attentionnés" : "Thoughtful care"}
+            </span>
           </div>
         </div>
 
@@ -54,8 +58,8 @@ export default function HomePageContent() {
               src="/images/hero-kitten.jpeg"
               alt={
                 locale === "fr"
-                  ? "Chaton photographié dans un intérieur chaleureux"
-                  : "Kitten photographed in a warm, cozy home"
+                  ? "Deux chatons persans photographiés dans un intérieur chaleureux"
+                  : "Two Persian kittens photographed in a warm, cozy home"
               }
               className="h-[380px] w-full object-cover sm:h-[520px]"
             />
@@ -89,8 +93,8 @@ export default function HomePageContent() {
 
           <p className="mx-auto mt-4 max-w-xl leading-7 text-[#777A73]">
             {locale === "fr"
-              ? "Rencontrez nos chatons et apprenez à connaître chacun d'eux."
-              : "Meet our kittens and get to know each of their personalities."}
+              ? "Rencontrez nos chatons persans disponibles et apprenez à connaître leur personnalité."
+              : "Meet our available Persian kittens and get to know their individual personalities."}
           </p>
 
           <Link
@@ -110,8 +114,8 @@ export default function HomePageContent() {
             title: locale === "fr" ? "Bien-être avant tout" : "Wellbeing first",
             description:
               locale === "fr"
-                ? "Le bien-être des chatons mérite une attention constante."
-                : "Every kitten deserves thoughtful care and attention.",
+                ? "Le bien-être de chaque chaton mérite une attention constante."
+                : "Every Persian kitten deserves thoughtful care and attention.",
           },
           {
             icon: "✳",
@@ -119,7 +123,7 @@ export default function HomePageContent() {
             description:
               locale === "fr"
                 ? "Apprenez-en davantage sur leur santé, leurs habitudes et leur personnalité."
-                : "Learn about their health, habits and personality.",
+                : "Learn about Persian kitten care, health, habits and personality.",
           },
           {
             icon: "♡",
@@ -127,7 +131,7 @@ export default function HomePageContent() {
             description:
               locale === "fr"
                 ? "Nous sommes là pour répondre à vos questions."
-                : "We're here to help answer your questions.",
+                : "We're here to answer your questions about our Persian kittens.",
           },
         ].map((item) => (
           <div

@@ -43,6 +43,7 @@ function translateColor(color: string, fr: boolean) {
 
 
 
+
 export async function generateMetadata({
   params,
 }: Props): Promise<Metadata> {
@@ -55,14 +56,17 @@ export async function generateMetadata({
 
   const title = fr
     ? "Chatons Persans à Vendre au Canada | Modern Kittens"
-    : "Persian Kittens for Sale in Canada | Modern Kittens";
+    : "Persian Kittens for Sale in Canada | Available Kittens";
 
   const description = fr
-    ? "Découvrez nos chatons Persans disponibles au Canada. Consultez leurs photos, leurs couleurs, leurs prix et leurs informations. Contactez Modern Kittens."
-    : "Discover Persian kittens available in Canada. Explore their photos, coat colors, prices and details. Contact Modern Kittens to learn more.";
+    ? "Découvrez nos chatons persans disponibles au Canada. Consultez leurs photos, leurs couleurs, leurs âges et leurs prix, puis contactez Modern Kittens pour en savoir plus."
+    : "Explore available Persian kittens in Canada at Modern Kittens. View kitten photos, names, colours, ages and prices, and contact us to learn more.";
 
   return {
-    title,
+    title: {
+      absolute: title,
+    },
+
     description,
 
     alternates: {
@@ -95,6 +99,7 @@ export async function generateMetadata({
     },
   };
 }
+
 
 
 export default async function KittensPage({ params }: Props) {

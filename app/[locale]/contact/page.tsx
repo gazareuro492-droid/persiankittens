@@ -9,6 +9,7 @@ type Props = {
   searchParams: Promise<{ kitten?: string }>;
 };
 
+const BASE_URL = "https://persiankittens.ca";
 
 export async function generateMetadata({
   params,
@@ -20,26 +21,28 @@ export async function generateMetadata({
   }
 
   const fr = locale === "fr";
-  const pageUrl = `https://persiankittens.ca/${locale}/contact`;
+  const pageUrl = `${BASE_URL}/${locale}/contact`;
 
   const title = fr
     ? "Contactez Modern Kittens | Chatons Persans au Canada"
-    : "Contact Modern Kittens | Persian Kittens in Canada";
+    : "Contact Modern Kittens | Persian Kittens for Sale in Canada";
 
   const description = fr
-    ? "Contactez Modern Kittens pour obtenir des renseignements sur nos chatons Persans, leur disponibilité, leurs soins et le processus d'adoption."
-    : "Contact Modern Kittens for information about our Persian kittens, availability, care and the process of welcoming a kitten into your home.";
+    ? "Contactez Modern Kittens pour obtenir des renseignements sur nos chatons persans disponibles au Canada, leurs soins, leur disponibilité et les demandes d'adoption."
+    : "Contact Modern Kittens for information about available Persian kittens in Canada, their care, availability and kitten inquiries. We would be happy to hear from you.";
 
   return {
-    title,
+    title: {
+      absolute: title,
+    },
     description,
 
     alternates: {
       canonical: pageUrl,
       languages: {
-        en: "https://persiankittens.ca/en/contact",
-        fr: "https://persiankittens.ca/fr/contact",
-        "x-default": "https://persiankittens.ca/en/contact",
+        en: `${BASE_URL}/en/contact`,
+        fr: `${BASE_URL}/fr/contact`,
+        "x-default": `${BASE_URL}/en/contact`,
       },
     },
 
@@ -65,7 +68,6 @@ export async function generateMetadata({
   };
 }
 
-
 export default async function ContactPage({
   params,
   searchParams,
@@ -87,6 +89,7 @@ export default async function ContactPage({
 
   return (
     <main className="min-h-screen bg-[#FAF8F3]">
+
       <section className="px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-3xl text-center">
           <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#94744D]">
@@ -121,6 +124,7 @@ export default async function ContactPage({
           />
         </div>
       </section>
+
     </main>
   );
 }

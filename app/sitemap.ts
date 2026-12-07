@@ -12,24 +12,35 @@ const pages = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return pages.flatMap((page) => [
-    {
-      url: `${BASE_URL}/en${page}`,
-      alternates: {
-        languages: {
-          en: `${BASE_URL}/en${page}`,
-          fr: `${BASE_URL}/fr${page}`,
+  const lastModified = new Date();
+
+  return pages.flatMap((page) => {
+    const englishUrl = `${BASE_URL}/en${page}`;
+    const frenchUrl = `${BASE_URL}/fr${page}`;
+
+    return [
+      {
+        url: englishUrl,
+        lastModified,
+        alternates: {
+          languages: {
+            en: englishUrl,
+            fr: frenchUrl,
+            "x-default": englishUrl,
+          },
         },
       },
-    },
-    {
-      url: `${BASE_URL}/fr${page}`,
-      alternates: {
-        languages: {
-          en: `${BASE_URL}/en${page}`,
-          fr: `${BASE_URL}/fr${page}`,
+      {
+        url: frenchUrl,
+        lastModified,
+        alternates: {
+          languages: {
+            en: englishUrl,
+            fr: frenchUrl,
+            "x-default": englishUrl,
+          },
         },
       },
-    },
-  ]);
+    ];
+  });
 }

@@ -21,15 +21,20 @@ export async function generateMetadata({
   const pageUrl = `https://persiankittens.ca/${locale}`;
 
   const title = isFrench
-    ? "Chatons Persans au Canada | Modern Kittens"
+    ? "Chatons Persans à Vendre au Canada | Modern Kittens"
     : "Persian Kittens for Sale in Canada | Modern Kittens";
 
   const description = isFrench
-    ? "Découvrez nos magnifiques chatons Persans élevés dans un environnement familial. Consultez les chatons disponibles et contactez Modern Kittens au Canada."
-    : "Discover beautiful Persian kittens raised in a loving family home. Explore available kittens and contact Modern Kittens in Canada.";
+    ? "Découvrez nos magnifiques chatons Persans élevés avec amour dans un environnement familial. Consultez nos chatons disponibles et contactez Modern Kittens au Canada."
+    : "Looking for Persian kittens in Canada? Discover our beautiful family-raised Persian kittens, explore availability and contact Modern Kittens to find your companion.";
 
   return {
-    title,
+    metadataBase: new URL("https://persiankittens.ca"),
+
+    title: {
+      absolute: title,
+    },
+
     description,
 
     alternates: {

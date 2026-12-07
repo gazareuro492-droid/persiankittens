@@ -12,7 +12,6 @@ type Props = {
   params: Promise<{ locale: string }>;
 };
 
-
 export async function generateMetadata({
   params,
 }: Props): Promise<Metadata> {
@@ -33,8 +32,6 @@ export async function generateMetadata({
     : "Discover beautiful Persian kittens raised in a loving family home. Explore available kittens and contact Modern Kittens in Canada.";
 
   return {
-    metadataBase: new URL("https://persiankittens.ca"),
-
     title: {
       default: title,
       template: "%s",
@@ -43,11 +40,11 @@ export async function generateMetadata({
     description,
 
     alternates: {
-      canonical: `/${locale}`,
+      canonical: `https://persiankittens.ca/${locale}`,
       languages: {
-        en: "/en",
-        fr: "/fr",
-        "x-default": "/en",
+        en: "https://persiankittens.ca/en",
+        fr: "https://persiankittens.ca/fr",
+        "x-default": "https://persiankittens.ca/en",
       },
     },
 
@@ -68,7 +65,6 @@ export async function generateMetadata({
   };
 }
 
-
 export default async function LocaleLayout({
   children,
   params,
@@ -82,14 +78,10 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale}>
-      <body>
-        <NextIntlClientProvider messages={messages}>
-          <Header locale={locale} />
-          {children}
-          <Footer locale={locale} />
-        </NextIntlClientProvider>
-      </body>
-    </html>
+    <NextIntlClientProvider messages={messages}>
+      <Header locale={locale} />
+      {children}
+      <Footer locale={locale} />
+    </NextIntlClientProvider>
   );
 }

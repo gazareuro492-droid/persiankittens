@@ -9,7 +9,6 @@ type Props = {
   params: Promise<{ locale: string }>;
 };
 
-
 export async function generateMetadata({
   params,
 }: Props): Promise<Metadata> {
@@ -23,15 +22,17 @@ export async function generateMetadata({
   const pageUrl = `${BASE_URL}/${locale}/about`;
 
   const title = isFrench
-    ? "À propos de Modern Kittens | Élevage familial de Persans"
-    : "About Modern Kittens | Family-Raised Persian Kittens";
+    ? "À propos de Modern Kittens | Chatons Persans Élevés en Famille"
+    : "About Modern Kittens | Family-Raised Persian Kittens in Canada";
 
   const description = isFrench
-    ? "Découvrez l'histoire de Modern Kittens, notre passion familiale pour les chatons Persans, leurs soins quotidiens et notre engagement envers des foyers aimants."
-    : "Learn about Modern Kittens, our family passion for Persian kittens, their daily care and our commitment to finding them loving homes.";
+    ? "Découvrez l'histoire de Modern Kittens, notre passion familiale pour les chatons Persans, leurs soins quotidiens, leur socialisation et notre engagement envers des foyers aimants au Canada."
+    : "Discover the story behind Modern Kittens, our family passion for Persian kittens, their daily care, family socialization and our commitment to finding them loving homes in Canada.";
 
   return {
-    title,
+    title: {
+      absolute: title,
+    },
     description,
 
     alternates: {
@@ -64,7 +65,6 @@ export async function generateMetadata({
     },
   };
 }
-
 
 export default async function AboutPage({ params }: Props) {
   const { locale } = await params;
