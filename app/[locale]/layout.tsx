@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -71,6 +72,13 @@ export default async function LocaleLayout({ children, params }: Props) {
       <Header locale={locale as "en" | "fr"} />
       {children}
       <Footer locale={locale as "en" | "fr"} />
+      <Script
+        id="tawk-to"
+        strategy="afterInteractive"
+        src="https://embed.tawk.to/6b1dfb193f5e7043e342fe75/1k9mhpnrb"
+        charSet="UTF-8"
+        crossOrigin="anonymous"
+      />
     </NextIntlClientProvider>
   );
 }
