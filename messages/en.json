@@ -1,4 +1,3 @@
-
 {
   "Navigation": {
     "home": "Home",
@@ -8,18 +7,18 @@
     "contact": "Contact"
   },
   "Home": {
-    "eyebrow": "A little love, a lifetime of memories",
+    "eyebrow": "Family-raised Persian kittens in Canada",
     "title": "Persian Kittens for Sale in Canada",
-    "description": "Discover beautiful Persian kittens raised with love in a family home. Explore our available Persian kittens, learn about their personalities and care, and find your new companion with Modern Kittens in Canada.",
-    "button": "Meet Our Kittens",
-    "learnMore": "Discover More",
-    "featured": "Meet Our Persian Kittens"
+    "description": "Meet our available Persian kittens, raised in a loving family home in Canada. See each kitten's personality, care details and availability, then contact us to find your companion.",
+    "button": "View Available Persian Kittens",
+    "learnMore": "Learn About Our Kittens",
+    "featured": "Available Persian Kittens"
   },
   "Contact": {
-    "title": "Get in touch",
+    "title": "Contact Modern Kittens",
     "name": "Your name",
     "email": "Your email",
-    "message": "Your message",
-    "submit": "Send inquiry"
+    "message": "Tell us which kitten interests you",
+    "submit": "Ask About Availability"
   }
 }

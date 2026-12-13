@@ -1,4 +1,3 @@
-
 {
   "Navigation": {
     "home": "Accueil",
@@ -8,18 +7,18 @@
     "contact": "Contact"
   },
   "Home": {
-    "eyebrow": "Un peu d'amour, une vie de souvenirs",
+    "eyebrow": "Chatons persans élevés en famille au Canada",
     "title": "Chatons Persans à Vendre au Canada",
-    "description": "Découvrez nos magnifiques chatons persans élevés avec amour dans un environnement familial. Explorez nos chatons disponibles, découvrez leur personnalité et leurs soins, et trouvez votre nouveau compagnon avec Modern Kittens au Canada.",
-    "button": "Rencontrez nos chatons",
-    "learnMore": "En savoir plus",
-    "featured": "Découvrez nos chatons persans"
+    "description": "Découvrez nos chatons persans disponibles, élevés avec amour dans une famille au Canada. Découvrez la personnalité et les soins de chaque chaton, puis contactez-nous pour trouver votre compagnon.",
+    "button": "Voir les Chatons Disponibles",
+    "learnMore": "Découvrir Nos Chatons",
+    "featured": "Chatons Persans Disponibles"
   },
   "Contact": {
-    "title": "Contactez-nous",
+    "title": "Contactez Modern Kittens",
     "name": "Votre nom",
     "email": "Votre adresse e-mail",
-    "message": "Votre message",
-    "submit": "Envoyer ma demande"
+    "message": "Dites-nous quel chaton vous intéresse",
+    "submit": "Demander la Disponibilité"
   }
 }

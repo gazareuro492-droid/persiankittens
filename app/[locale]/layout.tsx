@@ -1,9 +1,7 @@
-
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
-
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
@@ -22,23 +20,19 @@ export async function generateMetadata({
   }
 
   const isFrench = locale === "fr";
-
   const title = isFrench
     ? "Chatons Persans au Canada | Modern Kittens"
     : "Persian Kittens in Canada | Modern Kittens";
-
   const description = isFrench
-    ? "Découvrez nos magnifiques chatons persans élevés dans un environnement familial rempli d'amour. Consultez les chatons disponibles et contactez Modern Kittens au Canada."
-    : "Discover beautiful Persian kittens raised in a loving family home. Explore available kittens and contact Modern Kittens in Canada.";
+    ? "Découvrez nos chatons persans élevés en famille au Canada, leur personnalité, leurs soins et les chatons actuellement disponibles."
+    : "Discover family-raised Persian kittens in Canada, their personalities, care information and current availability.";
 
   return {
     title: {
       default: title,
-      template: "%s",
+      template: "%s | Modern Kittens",
     },
-
     description,
-
     alternates: {
       canonical: `https://persiankittens.ca/${locale}`,
       languages: {
@@ -47,7 +41,6 @@ export async function generateMetadata({
         "x-default": "https://persiankittens.ca/en",
       },
     },
-
     openGraph: {
       type: "website",
       siteName: "Modern Kittens",
@@ -56,7 +49,6 @@ export async function generateMetadata({
       url: `https://persiankittens.ca/${locale}`,
       locale: isFrench ? "fr_CA" : "en_CA",
     },
-
     twitter: {
       card: "summary_large_image",
       title,
@@ -65,10 +57,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function LocaleLayout({
-  children,
-  params,
-}: Props) {
+export default async function LocaleLayout({ children, params }: Props) {
   const { locale } = await params;
 
   if (locale !== "en" && locale !== "fr") {
@@ -79,9 +68,9 @@ export default async function LocaleLayout({
 
   return (
     <NextIntlClientProvider messages={messages}>
-      <Header locale={locale} />
+      <Header locale={locale as "en" | "fr"} />
       {children}
-      <Footer locale={locale} />
+      <Footer locale={locale as "en" | "fr"} />
     </NextIntlClientProvider>
   );
 }
